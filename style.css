@@ -1,0 +1,713 @@
+/* ---------- Fonts and design tokens ---------- */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-VariableFont_slnt%2Cwght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blue: #345ff6;
+  --blue-light: #e1e7fe;
+  --blue-border: #d6e6fe;
+  --navy: #253347;
+  --grey: #5e6e85;
+  --white: #ffffff;
+  --shadow: 1rem 2rem 3.5rem rgb(143 174 207 / 0.25);
+  --gutter: 1.5rem;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+fieldset {
+  margin: 0;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+/* Keeps "hidden" working on elements that also set a display value */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--white);
+  color: var(--grey);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 72.5rem);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding-block: 2rem 4rem;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 40.5rem;
+  border-radius: 0 0 2.1875rem 2.1875rem;
+  background: linear-gradient(102deg, rgb(214 252 254 / 0), var(--blue-border));
+}
+
+.hero__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 auto 2rem;
+}
+
+.hero__text {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.hero__text h1 {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Calculator ---------- */
+
+.calculator {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.calculator__title {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.units {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.units__option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.units__option input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9375rem;
+  height: 1.9375rem;
+  margin: 0;
+  border: 1px solid var(--grey);
+  border-radius: 50%;
+  background: var(--white);
+  appearance: none;
+  cursor: pointer;
+}
+
+.units__option:hover input {
+  border-color: var(--blue);
+}
+
+.units__option input:checked {
+  border-color: var(--blue-light);
+  background: var(--blue-light);
+}
+
+.units__option input:checked::before {
+  content: "";
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.units__option input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fields__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.fields__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1.5rem;
+  border: 1px solid var(--grey);
+  border-radius: 0.75rem;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.8125rem;
+}
+
+.field:hover,
+.field:focus-within {
+  border-color: var(--blue);
+}
+
+/* A second line on focus, so it differs from hover without moving anything */
+.field:focus-within {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  /* 1px less than the design's 24px because the border takes up space */
+  padding: 1.4375rem 0 1.4375rem 1.4375rem;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  caret-color: var(--blue);
+  appearance: textfield;
+}
+
+.field input::-webkit-inner-spin-button,
+.field input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.field input::placeholder {
+  color: var(--grey);
+  opacity: 1;
+}
+
+.field__unit {
+  color: var(--blue);
+}
+
+/* ---------- Result panel ---------- */
+
+.result {
+  position: relative;
+  z-index: 0;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.result__welcome {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.8125rem;
+}
+
+.result__score {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.result__label {
+  font-weight: 600;
+}
+
+.result__value {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 3rem;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.result__text {
+  font-size: 0.875rem;
+}
+
+/* ---------- What your BMI result means ---------- */
+
+.meaning {
+  position: relative;
+}
+
+.meaning__photo {
+  /* Runs to the screen edges on phones */
+  width: calc(100% + 2 * var(--gutter));
+  max-width: none;
+  height: auto;
+  margin: 0 calc(-1 * var(--gutter)) 3rem;
+}
+
+.meaning h2 {
+  margin-bottom: 2rem;
+}
+
+/* ---------- Tips ---------- */
+
+.tips {
+  position: relative;
+  margin-top: 4rem;
+  padding-block: 3.5rem;
+}
+
+.tips::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(99deg, rgb(214 252 254 / 0), var(--blue-border));
+  opacity: 0.25;
+}
+
+.tips__list {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.tip {
+  display: grid;
+  gap: 2rem;
+}
+
+.tip h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.8125rem;
+}
+
+/* ---------- Limitations ---------- */
+
+.limitations {
+  position: relative;
+  padding-block: 5rem 6rem;
+}
+
+.limitations__intro {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.limitations h2 {
+  margin-bottom: 2rem;
+}
+
+.limitations__cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  line-height: 2rem;
+}
+
+/* ---------- Large phones: stop the photo growing too big ---------- */
+
+@media (min-width: 30rem) {
+  .meaning__photo {
+    width: min(100%, 27.1875rem);
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 43.75rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+
+  .container {
+    max-width: 42.875rem;
+  }
+
+  .hero {
+    padding-bottom: 5.5rem;
+  }
+
+  .hero::before {
+    height: 40rem;
+    background-image: linear-gradient(114deg, rgb(214 252 254 / 0), var(--blue-border));
+  }
+
+  .hero__logo {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__text {
+    margin-bottom: 2.5rem;
+  }
+
+  .calculator {
+    padding: 2rem;
+  }
+
+  .calculator__title,
+  .units {
+    margin-bottom: 2rem;
+  }
+
+  .fields {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .fields--metric {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fields__pair {
+    gap: 1.5rem;
+  }
+
+  /* The panel is drawn in two halves. One border-radius can't do it: when the
+     round right side is bigger than the box, CSS shrinks the left corners too. */
+  .result {
+    background: none;
+  }
+
+  .result::before,
+  .result::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: -1;
+    background: var(--blue);
+  }
+
+  .result::before {
+    left: 0;
+    right: 50%;
+    border-radius: 1rem 0 0 1rem;
+  }
+
+  .result::after {
+    left: calc(50% - 1px);
+    right: 0;
+    border-radius: 0 999px 999px 0;
+  }
+
+  .result__score {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .meaning {
+    display: flex;
+    align-items: center;
+    gap: 4.5rem;
+  }
+
+  .meaning__photo {
+    flex: none;
+    width: 27.1875rem;
+    /* Bleeds off the left side of the screen */
+    margin: 0 0 0 -9.75rem;
+  }
+
+  .tips {
+    margin-top: 6rem;
+    padding-block: 3.75rem;
+  }
+
+  .tips::before {
+    background-image: linear-gradient(119deg, rgb(214 252 254 / 0), var(--blue-border));
+  }
+
+  .tip {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .limitations {
+    padding-block: 6rem;
+  }
+
+  .limitations__cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  .card--race {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 22.8125rem;
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 68.75rem) {
+  .container {
+    max-width: 72.5rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  .hero {
+    min-height: 46rem;
+    padding-block: 5.5rem 0;
+  }
+
+  .hero::before {
+    right: auto;
+    width: calc(50% + 17.625rem);
+    height: 46rem;
+    background-image: linear-gradient(116deg, rgb(214 252 254 / 0), var(--blue-border));
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.5rem 2rem;
+  }
+
+  .hero__logo {
+    grid-column: 1 / -1;
+    width: 4rem;
+    height: 4rem;
+    margin: 0;
+  }
+
+  .hero__text {
+    margin: 0;
+    padding-top: 6.5rem;
+    text-align: left;
+  }
+
+  .hero__text h1 {
+    margin-bottom: 2rem;
+  }
+
+  .hero__text p {
+    max-width: 29.0625rem;
+  }
+
+  .calculator__title {
+    font-size: 1.5rem;
+  }
+
+  .fields--metric .field input {
+    padding-block: 0.9375rem;
+  }
+
+  .result__value {
+    font-size: 4rem;
+  }
+
+  .meaning {
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-top: 3.25rem;
+  }
+
+  .meaning__photo {
+    width: 48.62%;
+    margin: 0;
+  }
+
+  .meaning__text {
+    width: 40.09%;
+    padding-top: 11.5rem;
+  }
+
+  /* Decorative curves */
+  .meaning::after,
+  .limitations::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: center / contain no-repeat;
+  }
+
+  .meaning::after {
+    top: 0;
+    right: 1.6875rem;
+    width: 5.375rem;
+    height: 12.5rem;
+    background-image: url("./assets/images/pattern-curved-line-left.svg");
+  }
+
+  .tips {
+    width: min(100% - 3rem, 87rem);
+    margin: 6rem auto 0;
+    padding-block: 5.15625rem;
+  }
+
+  .tips::before {
+    border-radius: 2.1875rem;
+    background-image: linear-gradient(142deg, rgb(214 252 254 / 0), var(--blue-border));
+  }
+
+  .tips__list {
+    /* Lines up with the other sections, although this one is inset */
+    width: min(100% - 2rem, 72.5rem);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .tip {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 3rem;
+  }
+
+  .limitations {
+    padding-block: 7.8125rem 7.1875rem;
+  }
+
+  .limitations__intro {
+    position: absolute;
+    width: 48.62%;
+    margin: 0;
+    text-align: left;
+  }
+
+  .limitations::before {
+    top: 23.5rem;
+    left: 14.2%;
+    width: 5.9375rem;
+    height: 7.6875rem;
+    background-image: url("./assets/images/pattern-curved-line-right.svg");
+  }
+
+  /* Column lines sit wherever a card starts or ends in the design (1160px wide) */
+  .limitations__cards {
+    grid-template-columns: 199fr 199fr 166fr 32fr 100fr 67fr 32fr 166fr 100fr 99fr;
+    gap: 0;
+  }
+
+  .card--gender {
+    grid-area: 1 / 6 / auto / 10;
+    margin-bottom: 2rem;
+  }
+
+  .card--age {
+    grid-area: 2 / 3 / auto / 7;
+  }
+
+  .card--muscle {
+    grid-area: 2 / 8 / auto / 11;
+  }
+
+  .card--pregnancy {
+    grid-area: 3 / 2 / auto / 4;
+    margin-top: 1.5rem;
+  }
+
+  .card--race {
+    grid-area: 3 / 5 / auto / 9;
+    justify-self: stretch;
+    max-width: none;
+    margin-top: 1.5rem;
+  }
+}
