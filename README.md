@@ -51,10 +51,6 @@ One CSS detail: the blue result panel has small corners on the left and a full h
 }
 ```
 
-## AI collaboration
-
-This project was built with [Claude Code](https://claude.com/claude-code). Claude wrote the HTML, CSS, JavaScript and this README from the challenge's design file, and tested the page in a browser at phone, tablet and desktop sizes.
-
 ## Author
 
 - GitHub - [@Levi271997](https://github.com/Levi271997)
